@@ -1,0 +1,4 @@
+create table users(username varchar_ignorecase(50) not null primary key,password varchar_ignorecase(500) not null,enabled boolean not null);
+create table authorities (username varchar_ignorecase(50) not null,authority varchar_ignorecase(50) not null,constraint fk_authorities_users foreign key(username) references users(username));
+create unique index ix_auth_username on authorities (username,authority);
+--  to get this schema, go to chrome and search for spring security projects(its an official one), go to that and search for users.ddl, you will find the find one, go into that and you will get the schema.
